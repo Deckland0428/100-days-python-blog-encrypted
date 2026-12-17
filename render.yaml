@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: python-course-blog
+    runtime: python
+    plan: free
+    region: oregon
+    buildCommand: python -m pip install -r requirements-build.txt && python decrypt_archive.py && python -m pip install -r blog-deployment/requirements.txt
+    startCommand: gunicorn --chdir blog-deployment main:app
+    healthCheckPath: /
+    envVars:
+      - key: BLOG_ARCHIVE_KEY_HEX
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
+      - key: SQLALCHEMY_DATABASE_URI
+        fromDatabase:
+          name: course-blog-db
+          property: connectionString

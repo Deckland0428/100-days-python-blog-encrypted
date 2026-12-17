@@ -1,0 +1,5 @@
+blog-deployment/
+*.zip
+*key*.txt
+__pycache__/
+*.pyc
